@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Cadastrar Usuário - StockSys{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-form">
+    <div class="header">
+        <h2>Cadastrar Novo Usuário (Admin Only)</h2>
+    </div>
+
+    <form method="POST" class="product-form">
+        {{ form.hidden_tag() }}
+        
+        <div class="form-group">
+            {{ form.username.label }}
+            {{ form.username(placeholder="Ex: joaosilva") }}
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                {{ form.password.label }}
+                {{ form.password() }}
+            </div>
+            <div class="form-group">
+                {{ form.confirm_password.label }}
+                {{ form.confirm_password() }}
+            </div>
+        </div>
+
+        <div class="form-group">
+            {{ form.role.label }}
+            {{ form.role() }}
+        </div>
+
+        <div class="form-actions">
+            {{ form.submit(class="btn-submit") }}
+            <a href="{{ url_for('index') }}" class="btn-back">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

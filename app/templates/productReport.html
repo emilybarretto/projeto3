@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Relatório por Categoria - StockSys{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/list.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-listagem">
+    <div class="header">
+        <h2>Relatório de Produtos por Categoria</h2>
+    </div>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Categoria</th>
+                <th>Quantidade de Produtos</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for categoria, quantidade in relatorio %}
+            <tr>
+                <td>{{ categoria }}</td>
+                <td>{{ quantidade }} produto(s)</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="2" style="text-align: center;">Nenhum dado disponível.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <div style="margin-top: 20px;">
+        <a href="{{ url_for('listar_produtos') }}" class="btn-add">Voltar para Listagem</a>
+    </div>
+</div>
+{% endblock %}
